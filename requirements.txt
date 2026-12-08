@@ -1,5 +1,7 @@
 streamlit
 mysql-connector-python
-pandas
-matplotlib
 python-dotenv
+bcrypt
+pandas
+plotly
+matplotlib
