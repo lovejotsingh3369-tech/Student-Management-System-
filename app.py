@@ -1,24 +1,51 @@
+
+import streamlit as st
+
+st.set_page_config(
+    page_title="Student Management System",
+    page_icon="🎓",
+    layout="wide"
+)
+
 import plotly.express as px
 import plotly.graph_objects as go
-import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+
 from database import get_connection, initialize_database
 from auth import init_auth, render_auth_page
 
-st.set_page_config(page_title="Student Management System", page_icon="🎓", layout="wide")
-initialize_database()
 
-# Initialize authentication
+# DATABASE INITIALIZATION
+@st.cache_resource
+def setup_database():
+    initialize_database()
+    return True
+
+
+try:
+    setup_database()
+except Exception as e:
+    st.error("Database connection failed!")
+    st.error(str(e))
+    st.stop()
+
+
+# AUTHENTICATION
 init_auth()
 
-# Check login
 if not st.session_state.get("authenticated", False):
     render_auth_page()
     st.stop()
 
+
+# MAIN APPLICATION
 st.title("🎓 Student Management System")
-st.caption("Manage student records, track academic performance, and explore insights.")
+
+st.caption(
+    "Manage student records, track academic performance, "
+    "and explore insights."
+)
 
 def load_students():
     conn = get_connection()
