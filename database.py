@@ -1,3 +1,4 @@
+
 import os
 import mysql.connector
 from dotenv import load_dotenv
@@ -6,27 +7,27 @@ load_dotenv()
 
 DB_CONFIG = {
     "host": os.getenv("DB_HOST", "localhost"),
+    "port": int(os.getenv("DB_PORT", "3306")),
     "user": os.getenv("DB_USER", "root"),
     "password": os.getenv("DB_PASSWORD", ""),
+    "database": os.getenv("DB_NAME", "student_management"),
+    "connection_timeout": 20,
+
+    # Secure TLS connection for TiDB Cloud
+    "ssl_verify_cert": True,
+    "ssl_verify_identity": True,
+    "ssl_ca": "/etc/ssl/certs/ca-certificates.crt",
 }
 
+
 def get_connection():
-    return mysql.connector.connect(
-        **DB_CONFIG,
-        database=os.getenv("DB_NAME", "student_management")
-    )
+    return mysql.connector.connect(**DB_CONFIG)
+
 
 def initialize_database():
-    # Create the database if it does not already exist.
-    conn = mysql.connector.connect(**DB_CONFIG)
-    cursor = conn.cursor()
-    db_name = os.getenv("DB_NAME", "student_management")
-    cursor.execute(f"CREATE DATABASE IF NOT EXISTS `{db_name}`")
-    cursor.close()
-    conn.close()
-
     conn = get_connection()
     cursor = conn.cursor()
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
             student_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -41,6 +42,7 @@ def initialize_database():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+
     conn.commit()
     cursor.close()
     conn.close()
