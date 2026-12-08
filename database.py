@@ -5,6 +5,10 @@ from dotenv import load_dotenv
 # Render environment variables should not be overwritten
 load_dotenv(override=False)
 
+print("DB_HOST loaded:", bool(os.getenv("DB_HOST")))
+print("DB_PORT loaded:", os.getenv("DB_PORT"))
+
+
 DB_CONFIG = {
     "host": os.getenv("DB_HOST"),
     "user": os.getenv("DB_USER"),
