@@ -5,3 +5,6 @@ bcrypt
 pandas
 plotly
 matplotlib
+mysql-connector-python
+python-dotenv
+certifi
